@@ -43,4 +43,8 @@ The demo dashboard will be deployed on Vercel.
 
 ## Credits
 
-The four-question framework comes from the Blueprint for the Secure Agentic Enterprise and the Super Data Science podcast episode 1052 with Harish Peri of Okta. This repo is an independent portfolio project and is not affiliated with Okta.
+- Harish Peri (Okta), who laid out the Blueprint for the Secure Agentic Enterprise
+- Jon Krohn, host of the Super Data Science podcast
+- Super Data Science podcast, episode 1052
+
+This repo is an independent portfolio project and is not affiliated with Okta.
