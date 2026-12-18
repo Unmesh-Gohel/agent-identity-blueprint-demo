@@ -1,0 +1,5 @@
+PyJWT>=2.8
+cryptography>=42
+nbformat>=5.9
+nbconvert>=7
+ipykernel>=6

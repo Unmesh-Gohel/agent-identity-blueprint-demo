@@ -1,0 +1,10 @@
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+.env*
+__pycache__/
+.ipynb_checkpoints/
+.venv/

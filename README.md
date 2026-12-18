@@ -24,22 +24,45 @@ Every tool call goes through a gateway. The gateway hands out short-lived, scope
 
 When something goes wrong, you can act fast. A kill switch can stop one agent or one tool call. A global revoke can kill every token at once.
 
-## What this demo will include
+## What is in this repo
 
-- A discovery view that lists agents and flags the ones that are not registered
-- An agent registry with per-agent identity and delegated scopes
-- A gateway that issues short-lived tokens and logs each call end to end
-- An audit log you can trace from user to resource
-- Kill switch and global token revoke controls
-- A dashboard that ties all four questions together
+- **A working engine** (`src/engine/`) that answers all four questions with real signed tokens
+- **A dashboard** (Next.js, deployed on Vercel) with one tab per question, guided attack scenarios, live audit log and kill switches
+- **17 tests** (`tests/`) grouped by question
+- **A Jupyter notebook** (`notebooks/agent_identity_walkthrough.ipynb`) that tells the whole story in Python, with output
+- **A code walkthrough** ([docs/WALKTHROUGH.md](docs/WALKTHROUGH.md)) with diagrams, talking points and a 5 minute demo script
+- **Research notes** ([docs/RESEARCH.md](docs/RESEARCH.md)) on the Blueprint, the ID-JAG standard and existing tools
 
-## Status
+## How each question is answered
 
-Planning. The build has not started yet.
+| Question | How the demo answers it | Code |
+|----------|-------------------------|------|
+| 1. Where are my agents? | Scans laptops (MCP config files), browser OAuth grants and cloud platforms. Flags shadow agents, scores risk with plain reasons, registers them with their own key and a human owner | `discovery.ts`, `registry.ts` |
+| 2. What can they do? | Token exchange to an ID-JAG. The token names the user (`sub`) and the agent (`act`). Scopes are the overlap of what was asked, what the user has, and the agent's ceiling | `idp.ts`, `runtime.ts` |
+| 3. What are they doing? | Every call goes through a gateway that mints a 60 second token for one tool on one MCP server, and logs user, agent, MCP server, tool and resource in a hash-chained log | `gateway.ts`, `mcp.ts`, `audit.ts` |
+| 4. How do I respond? | Kill switch per agent or per tool, and global revoke. Revocation uses generation numbers, so old tokens die at the IdP, the gateway and every MCP server at once | `response.ts`, `revocation.ts` |
 
-## Deployment
+## Quick start
 
-The demo dashboard will be deployed on Vercel.
+```bash
+npm install
+npm test          # 17 tests
+npm run demo      # the whole story in your terminal
+npm run dev       # dashboard at http://localhost:3000
+```
+
+Notebook:
+
+```bash
+pip install -r python/requirements.txt
+jupyter notebook notebooks/agent_identity_walkthrough.ipynb
+```
+
+## Tech
+
+TypeScript, Next.js 15, React 19, `jose` for ES256 JWTs (Web Crypto, so the same engine runs in Node and the
+browser), Vitest. Python twin uses PyJWT and cryptography. No server or database: the dashboard is static and
+runs the whole system in your browser tab.
 
 ## Credits
 

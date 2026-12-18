@@ -1,0 +1,29 @@
+{
+  "name": "agent-identity-blueprint-demo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Working demo of the four questions of the Blueprint for the Secure Agentic Enterprise: discovery, delegated identity, gateway with audit, and kill switch.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "demo": "tsx scripts/run-demo.ts"
+  },
+  "dependencies": {
+    "jose": "^5.9.6",
+    "next": "^15.1.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  },
+  "type": "module"
+}
