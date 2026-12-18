@@ -129,8 +129,7 @@ export const PREREGISTERED = [
 
 /** What the three scanners find. Times are offsets from "now" in minutes. */
 export function sightings(now: number): Sighting[] {
-  const ago = (min: number) => now - min * 60_000;
-  return [
+  const raw: (Omit<Sighting, "lastSeen"> & { minutesAgo: number })[] = [
     // ---- Laptops (EDR / endpoint scan of MCP config files) ----
     {
       fingerprint: "fp_endpoint_claude_desktop_dana",
@@ -141,7 +140,7 @@ export function sightings(now: number): Sighting[] {
       observedOwnerEmail: "dana@acme.example",
       observedScopes: ["drive:read", "drive:share"],
       credentialType: "static-api-key",
-      lastSeen: ago(12),
+      minutesAgo: 12,
     },
     {
       fingerprint: "fp_endpoint_ide_agent_alice",
@@ -152,7 +151,7 @@ export function sightings(now: number): Sighting[] {
       observedOwnerEmail: "alice@acme.example",
       observedScopes: ["crm:read", "crm:write"],
       credentialType: "static-api-key",
-      lastSeen: ago(45),
+      minutesAgo: 45,
     },
     // ---- Browser (OAuth consent grants from the workspace admin report) ----
     {
@@ -165,7 +164,7 @@ export function sightings(now: number): Sighting[] {
       observedScopes: ["crm:read", "crm:write", "email:send"],
       credentialType: "registered-agent-key",
       grantCount: 6,
-      lastSeen: ago(3),
+      minutesAgo: 3,
     },
     {
       fingerprint: "fp_oauth_meeting_notes",
@@ -176,7 +175,7 @@ export function sightings(now: number): Sighting[] {
       observedScopes: ["email:send", "drive:read", "drive:share"],
       credentialType: "user-oauth-grant",
       grantCount: 14,
-      lastSeen: ago(30),
+      minutesAgo: 30,
     },
     // ---- Cloud platforms ----
     {
@@ -188,7 +187,7 @@ export function sightings(now: number): Sighting[] {
       observedOwnerEmail: "bob@acme.example",
       observedScopes: ["drive:read", "finance:approve"],
       credentialType: "registered-agent-key",
-      lastSeen: ago(8),
+      minutesAgo: 8,
     },
     {
       fingerprint: "fp_cloud_hr_screener",
@@ -198,7 +197,8 @@ export function sightings(now: number): Sighting[] {
       vendor: "Google Vertex AI Agent Engine",
       observedScopes: ["hr:read", "drive:share"],
       credentialType: "shared-service-account",
-      lastSeen: ago(90),
+      minutesAgo: 90,
     },
   ];
+  return raw.map(({ minutesAgo, ...rest }) => ({ ...rest, lastSeen: now - minutesAgo * 60_000 }));
 }
