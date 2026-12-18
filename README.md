@@ -1,5 +1,7 @@
 # Agent Identity Blueprint Demo
 
+**Live demo:** https://agent-identity-blueprint-demo.vercel.app
+
 A portfolio demo of AI agent identity and security.
 
 AI agents now read email, call APIs, and move data on behalf of people. Most companies cannot say how many agents they have, what those agents can touch, or how to stop one that goes wrong. This project shows one way to fix that.
